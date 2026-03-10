@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@color/colorBackground">
+
+  <TextView
+      android:text="Historial de Registros"
+      android:textSize="22sp"
+      android:textStyle="bold"
+      android:gravity="center"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="30dp"
+      android:textColor="@color/colorPrimaryDark"/>
+
+  <TextView
+      android:text="Filtrar por Residuo:"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"/>
+
+  <Spinner
+      android:id="@+id/spinnerFiltroResiduo"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="12dp"/>
+
+  <TextView
+      android:text="Filtrar por Fecha:"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"/>
+
+  <EditText
+      android:id="@+id/edtBuscarFecha"
+      android:hint="Ejemplo: 07/03/2026"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="12dp"/>
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="horizontal"
+      android:gravity="center">
+
+    <Button
+        android:id="@+id/btnAplicarFiltro"
+        android:text="Aplicar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/colorPrimary"
+        android:textColor="@color/white"
+        android:layout_marginEnd="10dp"/>
+
+    <Button
+        android:id="@+id/btnLimpiarFiltro"
+        android:text="Limpiar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/colorPrimary"
+        android:textColor="@color/white"/>
+
+  </LinearLayout>
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="horizontal"
+      android:layout_marginTop="10dp">
+
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+      <TextView
+          android:id="@+id/txtTotalRegistros"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:text="Total registros: 0"
+          android:textSize="16sp" />
+
+      <TextView
+          android:id="@+id/txtTotalResiduos"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:text="Total residuos: 0 kg"
+          android:textSize="16sp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+      <TextView
+          android:text="Tocar para editar"
+          android:textSize="16sp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"/>
+
+      <TextView
+          android:text="Presionar para eliminar"
+          android:textSize="16sp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"/>
+
+    </LinearLayout>
+
+  </LinearLayout>
+
+  <androidx.recyclerview.widget.RecyclerView
+      android:id="@+id/rvRegistros"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:layout_marginTop="10dp"/>
+
+</LinearLayout>
